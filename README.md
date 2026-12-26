@@ -1,4 +1,4 @@
-# 轻松戒色 (EasyPeasy)
+# 轻松褪色 (EasyPeasy)
 
 [EasyPeasy](https://easypeasymethod.org/) 的中文翻译版本，帮助读者无需意志力、无痛苦地永久戒除色情成瘾。
 
