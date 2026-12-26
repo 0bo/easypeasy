@@ -5,7 +5,7 @@ slug: resources
 
 [一名色情成瘾者的沉思](assets/resources/meditations.pdf) - Guillaco
 
-[轻松戒色观点清单](https://old.reddit.com/r/pmohackbook/comments/id6nie/easypeasy_statements_checklist/) - SWATxKATS
+[轻松褪色观点清单](https://old.reddit.com/r/pmohackbook/comments/id6nie/easypeasy_statements_checklist/) - SWATxKATS
 
 [九分钟冥想](https://www.youtube.com/watch?v=tw7XBKhZJh4) - Sam Harris
 
@@ -55,7 +55,7 @@ slug: resources
 
 - *“别人对我不好，并不是他们使我发怒；我固执地要求他们必须对我更好，从而让自己对他们的不良对待感到愤怒。”*
 
-## 将轻松戒色与 Jack Trimpey 的成瘾声音识别技术（AVRT）结合
+## 将轻松褪色与 Jack Trimpey 的成瘾声音识别技术（AVRT）结合
 
 *感谢 Discord 上的 az#8773*
 

@@ -1,7 +1,7 @@
 remote_theme: jasongrimes/jekyll-chapterbook
 
-title: 轻松戒色
-longtitle: 轻松戒色 — 无需意志力，立即永久戒除色情
+title: 轻松褪色
+longtitle: 轻松褪色 — 无需意志力，立即永久戒除色情
 author: Hackauthor²
 description: >
   无需意志力或剥夺感、牺牲感，立即无痛苦地戒除色情。
@@ -31,7 +31,7 @@ bookcrumbs:
 
 # Links shown above the TOC in the sidebar
 sidebar_nav_top:
-- label: 轻松戒色
+- label: 轻松褪色
   url: /translators-note.html
 
 # Links shown below the TOC in the sidebar
