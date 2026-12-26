@@ -25,14 +25,14 @@ favicon_path: assets/images/easypeasy.png
 #
 
 bookcrumbs:
-  book_url: /introduction.html
+  book_url: /translators-note.html
   contents_url: /contents.html
   book_icon: assets/images/easypeasy.png
 
 # Links shown above the TOC in the sidebar
 sidebar_nav_top:
 - label: 轻松戒色
-  url: /introduction.html
+  url: /translators-note.html
 
 # Links shown below the TOC in the sidebar
 sidebar_nav_bottom:
@@ -44,7 +44,7 @@ sidebar_nav_bottom:
 # Navigation shown at the bottom of the page
 bottom_nav:
 - label: 首页
-  url: /introduction.html
+  url: /translators-note.html
 - label: 目录
   url: /contents.html
 - label: English
