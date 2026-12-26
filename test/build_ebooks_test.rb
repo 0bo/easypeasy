@@ -53,11 +53,12 @@ class BuildEbooksTest < Minitest::Test
     assert status.success?, stderr
 
     prepared = Dir.glob(File.join(@capture, "*.md")).sort
-    assert_equal 34, prepared.length
+    assert_equal 35, prepared.length
     assert_match(/\A# 第零章 译者按\n/, File.read(prepared[0]))
     assert_match(/\A# 引言\n/, File.read(prepared[1]))
     assert_match(/\A# 第 1 章 简易方法\n/, File.read(prepared[2]))
-    assert_match(/\A# 第 31 章 当下\n/, File.read(prepared[-2]))
+    assert_match(/\A# 第 31 章 当下\n/, File.read(prepared[-3]))
+    assert_match(/\A# 译者的碎碎念\n/, File.read(prepared[-2]))
     assert_match(/\A# 资源\n/, File.read(prepared[-1]))
     assert_includes File.read(prepared[-1]), "https://0bo.github.io/easypeasy/assets/resources/meditations.pdf"
     refute_includes File.read(prepared[1]), "<iframe"
