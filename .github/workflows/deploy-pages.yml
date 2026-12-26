@@ -56,7 +56,7 @@ jobs:
             --toc \
             --toc-depth=2 \
             --number-sections \
-            --metadata title="轻松戒色" \
+            --metadata title="轻松褪色" \
             --metadata lang=zh-CN \
             --pdf-engine=xelatex \
             -V CJKmainfont="Noto Sans CJK SC" \
