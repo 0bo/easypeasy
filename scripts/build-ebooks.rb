@@ -7,8 +7,8 @@ require "yaml"
 Dir.chdir(File.expand_path("..", __dir__))
 
 date = Time.now.utc.strftime("%Y-%m-%d")
-date_pattern = /^\*\*本版本最后生成日期：\d{4}-\d{2}-\d{2}（UTC）。\*\*$/
-date_line = "**本版本最后生成日期：#{date}（UTC）。**"
+date_pattern = /^\*\*最后编辑日期：\d{4}-\d{2}-\d{2}（UTC）。\*\*$/
+date_line = "**最后编辑日期：#{date}（UTC）。**"
 dated_files = ["README.md", "_chapters/000-front/000-translators-note.md"]
 chapters = Dir.glob("_chapters/**/*.md").sort
 abort "没有找到章节文件" if chapters.empty?
@@ -61,6 +61,8 @@ Dir.mktmpdir("easypeasy-ebooks-") do |dir|
   pdf_options = ["--pdf-engine=xelatex", "-V", "CJKmainfont=Noto Sans CJK SC", "-V", "geometry=a4paper, margin=2cm"]
   abort "PDF 生成失败" unless system("pandoc", *prepared, *common, *pdf_options, "-o", pdf)
   abort "EPUB 生成失败" unless system("pandoc", *prepared, *common, "--epub-cover-image=assets/images/easypeasy.png", "-o", epub)
+  abort "PDF 文件无效" unless File.file?(pdf) && File.binread(pdf, 5) == "%PDF-"
+  abort "EPUB 文件无效" unless File.file?(epub) && File.binread(epub, 4) == "PK\x03\x04"
 
   unchanged = Dir.glob("_chapters/**/*.md").sort == chapters &&
     sources.all? { |path, content| File.read(path, encoding: "UTF-8") == content }
