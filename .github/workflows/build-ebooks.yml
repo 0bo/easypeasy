@@ -1,0 +1,36 @@
+name: Build and upload ebooks
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ebooks:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y pandoc fonts-noto-cjk texlive-xetex texlive-lang-chinese
+
+      - name: Build PDF and EPUB
+        run: ruby scripts/build-ebooks.rb
+
+      - name: Upload PDF and EPUB
+        uses: actions/upload-artifact@v4
+        with:
+          name: ebooks
+          path: |
+            easypeasy.pdf
+            easypeasy.epub
+          if-no-files-found: error

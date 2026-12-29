@@ -46,7 +46,7 @@
 
 **在线阅读地址：** https://0bo.github.io/easypeasy/
 
-**下载电子书：** [PDF](easypeasy.pdf) | [EPUB](easypeasy.epub)
+**下载电子书：** 在 [GitHub Actions](https://github.com/0bo/easypeasy/actions/workflows/build-ebooks.yml) 的最新一次 **Build and upload ebooks** 运行中下载 `ebooks` artifact。
 
 ## 部署方案
 
@@ -55,7 +55,7 @@
 - Jekyll 网站源文件直接位于根目录
 - GitHub Pages 设置为从 `master` 分支根目录（`/`）提供服务
 - GitHub Pages 自动构建 Jekyll（使用 `remote_theme: jasongrimes/jekyll-chapterbook`）
-- 推送到 `master` 后，GitHub Pages 发布网站，电子书工作流生成 PDF 和 EPUB
+- 推送或合并到 `master` 后，GitHub Pages 发布网站，电子书工作流构建 PDF 和 EPUB 并上传为 Actions artifact
 
 ## 项目结构
 
@@ -94,7 +94,7 @@ bundle exec jekyll serve
 
 ### 构建 PDF 和 EPUB
 
-推送到 `master` 或在 `master` 上手动运行 **Build ebooks** 工作流时，会同时生成 PDF 和 EPUB，并同步 README 和正文译者按中的最后编辑日期（UTC）。构建成功后，工作流将电子书和日期提交到 `master`；如果构建期间分支已更新，旧构建不会覆盖新内容，后续运行会处理最新版本。
+每次推送或合并到 `master`，或在 `master` 上手动运行 **Build and upload ebooks** 工作流时，都会构建 PDF 和 EPUB，并上传为名为 `ebooks` 的 Actions artifact。构建不会提交或修改仓库文件；可从对应的工作流运行页面下载 artifact，其保留时间遵循仓库的 Actions artifact 设置。
 
 也可在本地运行：
 
@@ -102,10 +102,6 @@ bundle exec jekyll serve
 # 需要 Ruby、pandoc、XeLaTeX 和 Noto Sans CJK SC 字体
 ruby scripts/build-ebooks.rb
 ```
-
-如果工作流显示 `action_required` 且没有任务或日志，说明构建尚未启动；请在 GitHub Actions 运行页面由维护者批准。只有构建成功，电子书和自动更新的日期才会提交。
-
-工作流使用 `GITHUB_TOKEN` 推送的提交不会自动触发 GitHub Pages 构建，因此自动提交电子书后，需重新运行 Pages 构建才能将新版文件和日期发布到网站。
 
 ## 贡献
 

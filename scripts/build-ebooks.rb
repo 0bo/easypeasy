@@ -70,8 +70,4 @@ Dir.mktmpdir("easypeasy-ebooks-") do |dir|
 
   FileUtils.mv(pdf, "easypeasy.pdf")
   FileUtils.mv(epub, "easypeasy.epub")
-  dated_files.each do |path|
-    updated = sources.fetch(path).sub(date_pattern, date_line)
-    File.write(path, updated) unless updated == sources.fetch(path)
-  end
 end
